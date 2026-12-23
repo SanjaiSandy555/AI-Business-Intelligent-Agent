@@ -1,0 +1,8 @@
+
+Flask
+pandas
+numpy
+Werkzeug
+mysql-connector-python
+python-dotenv
+plotly

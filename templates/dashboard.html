@@ -1,0 +1,170 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | AI Business Agent{% endblock %}
+{% block page_heading %}Business Overview{% endblock %}
+
+{% block content %}
+
+<div class="welcome-banner">
+
+    <div>
+        <span class="eyebrow">BUSINESS INTELLIGENCE PLATFORM</span>
+
+        <h2>Welcome to your Business Dashboard</h2>
+
+        <p>
+            Transform your sales data into intelligent business decisions.
+        </p>
+
+        <a href="{{ url_for('upload') }}" class="btn btn-light mt-2">
+            <i class="bi bi-cloud-upload"></i>
+            Upload Dataset
+        </a>
+    </div>
+
+    <i class="bi bi-bar-chart-line-fill welcome-icon"></i>
+
+</div>
+
+
+{% if dataset_loaded %}
+
+<div class="section-heading">
+    <div>
+        <h4>Business Performance</h4>
+        <p>Your uploaded dataset overview.</p>
+    </div>
+
+    <span class="status-badge">Dataset Loaded</span>
+</div>
+
+
+<div class="row g-3">
+
+    <div class="col-xl-3 col-md-6">
+        <div class="kpi-card">
+            <div class="kpi-icon green">
+                <i class="bi bi-currency-rupee"></i>
+            </div>
+            <p>Total Sales</p>
+            <h3>{{ "{:,.2f}".format(kpis.total_sales) }}</h3>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="kpi-card">
+            <div class="kpi-icon blue">
+                <i class="bi bi-wallet2"></i>
+            </div>
+            <p>Total Profit</p>
+            <h3>{{ "{:,.2f}".format(kpis.total_profit) }}</h3>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="kpi-card">
+            <div class="kpi-icon purple">
+                <i class="bi bi-receipt"></i>
+            </div>
+            <p>Total Orders</p>
+            <h3>{{ "{:,}".format(kpis.total_orders) }}</h3>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="kpi-card">
+            <div class="kpi-icon orange">
+                <i class="bi bi-box-seam"></i>
+            </div>
+            <p>Unique Products</p>
+            <h3>{{ "{:,}".format(kpis.total_products) }}</h3>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="row g-3 mt-2">
+
+    <div class="col-md-6">
+
+        <div class="section-card">
+            <p>Profit Margin</p>
+            <h2>{{ kpis.profit_margin }}%</h2>
+            <small class="text-muted">Profit / Sales × 100</small>
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="section-card">
+            <p>Average Order Value</p>
+            <h2>{{ "{:,.2f}".format(kpis.average_order_value) }}</h2>
+            <small class="text-muted">Total Sales / Unique Orders</small>
+        </div>
+
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+
+    <i class="bi bi-database"></i>
+
+    <h4>No Dataset Available</h4>
+
+    <p>
+        Upload your sales dataset to start analysing business performance.
+    </p>
+
+    <a href="{{ url_for('upload') }}" class="btn btn-success">
+        Upload Your First Dataset
+    </a>
+
+</div>
+
+{% endif %}
+
+
+<div class="section-heading mt-5">
+    <div>
+        <h4>AI Intelligence Modules</h4>
+        <p>Explore the different analytical capabilities.</p>
+    </div>
+</div>
+
+
+<div class="row g-3">
+
+    {% for item in [
+        ('Analytics','bi-bar-chart-line','analytics','Statistical analysis'),
+        ('Forecasting','bi-graph-up','forecasting','Future sales predictions'),
+        ('Anomaly Detection','bi-exclamation-circle','anomalies','Unusual business patterns'),
+        ('AI Assistant','bi-robot','ai_assistant','Ask business questions')
+    ] %}
+
+    <div class="col-md-6 col-xl-3">
+
+        <a href="{{ url_for(item[2]) }}" class="module-card">
+
+            <i class="bi {{ item[1] }}"></i>
+
+            <h5>{{ item[0] }}</h5>
+
+            <p>{{ item[3] }}</p>
+
+            <span>Explore <i class="bi bi-arrow-right"></i></span>
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

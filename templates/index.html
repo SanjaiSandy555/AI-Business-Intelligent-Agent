@@ -1,0 +1,1449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Business Intelligent Agent | Intelligent Business Analytics</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #176b4b;
+            --green-dark: #103d2e;
+            --green-deep: #092c21;
+            --green-soft: #eaf5ef;
+            --mint: #a6e6c1;
+            --ink: #172b24;
+            --muted: #718078;
+            --border: #e7ece9;
+            --surface: #f7faf8;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--green-dark);
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            font-size: 19px;
+            letter-spacing: -.7px;
+        }
+
+        .brand-mark {
+            height: 40px;
+            width: 40px;
+            display: grid;
+            place-items: center;
+            background: var(--green);
+            color: white;
+            border-radius: 12px;
+            font-size: 20px;
+        }
+
+        .brand small {
+            display: block;
+            color: #87948d;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            margin-top: -2px;
+        }
+
+        .navbar-nav {
+            gap: 8px;
+        }
+
+        .nav-link {
+            color: #5c6c63;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 13px !important;
+        }
+
+        .nav-link:hover {
+            color: var(--green);
+        }
+
+        .btn-nav-login {
+            border: 1px solid #dce5df;
+            color: var(--green-dark);
+            padding: 10px 21px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .btn-nav-login:hover {
+            background: var(--green-soft);
+            color: var(--green);
+        }
+
+        .btn-nav-register {
+            background: var(--green);
+            color: white;
+            padding: 11px 21px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .btn-nav-register:hover {
+            background: var(--green-dark);
+            color: white;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(115,205,157,.17), transparent 30%),
+                linear-gradient(125deg, #092c21 0%, #104733 55%, #176b4b 100%);
+            padding: 105px 0 115px;
+            color: white;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 50%;
+            right: -180px;
+            top: -270px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 50%;
+            right: 100px;
+            bottom: -330px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #b8ebce;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.15);
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .eyebrow-dot {
+            height: 7px;
+            width: 7px;
+            background: #8de5ae;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #8de5ae;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(39px, 5vw, 61px);
+            font-weight: 800;
+            line-height: 1.13;
+            letter-spacing: -2.5px;
+            margin-top: 28px;
+            max-width: 650px;
+        }
+
+        .hero h1 span {
+            color: #a6e6c1;
+        }
+
+        .hero-description {
+            color: #c7dcd0;
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 560px;
+            margin-top: 23px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 32px;
+        }
+
+        .btn-primary-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 23px;
+            border-radius: 8px;
+            background: var(--mint);
+            color: var(--green-deep);
+            font-size: 13px;
+            font-weight: 800;
+            transition: .25s;
+        }
+
+        .btn-primary-custom:hover {
+            color: var(--green-deep);
+            background: #c0f0d1;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 13px 22px;
+            border: 1px solid rgba(255,255,255,.28);
+            border-radius: 8px;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .btn-secondary-custom:hover {
+            background: rgba(255,255,255,.1);
+            color: white;
+        }
+
+        .hero-note {
+            color: #a8c6b5;
+            font-size: 11px;
+            margin-top: 24px;
+        }
+
+        /* DASHBOARD MOCKUP */
+
+        .dashboard-window {
+            position: relative;
+            z-index: 3;
+            background: #fff;
+            color: var(--ink);
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 15px;
+            padding: 18px;
+            box-shadow: 0 35px 90px rgba(0,0,0,.27);
+        }
+
+        .window-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #edf0ee;
+        }
+
+        .window-brand {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .window-brand i {
+            color: var(--green);
+            margin-right: 7px;
+        }
+
+        .window-status {
+            background: #eaf7ee;
+            color: #18814b;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .window-heading {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            margin-top: 19px;
+        }
+
+        .window-subheading {
+            color: #89958e;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .metric-card {
+            background: #f9fbfa;
+            border: 1px solid #edf1ee;
+            border-radius: 9px;
+            padding: 13px 11px;
+            margin-top: 15px;
+        }
+
+        .metric-label {
+            font-size: 10px;
+            color: #829087;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            margin-top: 5px;
+        }
+
+        .metric-change {
+            color: #16834b;
+            font-size: 9px;
+            margin-top: 4px;
+            font-weight: 700;
+        }
+
+        .chart-panel {
+            border: 1px solid #edf1ee;
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 16px;
+        }
+
+        .chart-title {
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .chart-period {
+            color: #89958e;
+            font-size: 9px;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 9px;
+            height: 105px;
+            padding-top: 12px;
+        }
+
+        .chart-bars span {
+            flex: 1;
+            border-radius: 4px 4px 0 0;
+            background: linear-gradient(to top, #176b4b, #a6e6c1);
+        }
+
+        .chart-months {
+            display: flex;
+            justify-content: space-around;
+            color: #9aa69e;
+            font-size: 8px;
+            margin-top: 8px;
+        }
+
+        .insight-box {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            background: #eff8f2;
+            border: 1px solid #dcefe2;
+            padding: 12px;
+            border-radius: 9px;
+            margin-top: 14px;
+        }
+
+        .insight-icon {
+            color: var(--green);
+            font-size: 17px;
+        }
+
+        .insight-box strong {
+            display: block;
+            font-size: 10px;
+        }
+
+        .insight-box small {
+            color: #728078;
+            font-size: 9px;
+        }
+
+        .mockup-disclaimer {
+            color: #a0aaa4;
+            font-size: 8px;
+            text-align: right;
+            margin-top: 9px;
+        }
+
+        /* TRUST BAR */
+
+        .trust-bar {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            background: white;
+        }
+
+        .trust-heading {
+            color: #87938c;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 1.6px;
+            font-weight: 800;
+        }
+
+        .trust-list {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 45px;
+            flex-wrap: wrap;
+            margin-top: 19px;
+        }
+
+        .trust-item {
+            color: #526259;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .trust-item i {
+            color: var(--green);
+            margin-right: 7px;
+            font-size: 15px;
+        }
+
+        /* SECTION GENERAL */
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-label {
+            color: var(--green);
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(27px, 3.5vw, 37px);
+            font-weight: 800;
+            letter-spacing: -1.3px;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 620px;
+            margin: 14px auto 0;
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            background: white;
+        }
+
+        .feature-card {
+            height: 100%;
+            padding: 27px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            transition: .3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #a9d9bd;
+            box-shadow: 0 16px 35px rgba(20,80,55,.08);
+        }
+
+        .feature-icon {
+            width: 47px;
+            height: 47px;
+            display: grid;
+            place-items: center;
+            background: var(--green-soft);
+            color: var(--green);
+            border-radius: 11px;
+            font-size: 20px;
+            margin-bottom: 22px;
+        }
+
+        .feature-card h5 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 11px;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        .feature-tag {
+            display: inline-block;
+            margin-top: 17px;
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--green);
+            background: var(--green-soft);
+            border-radius: 20px;
+            padding: 5px 9px;
+        }
+
+        /* WORKFLOW */
+
+        .workflow-section {
+            background: var(--surface);
+        }
+
+        .workflow-card {
+            background: white;
+            height: 100%;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 24px 16px;
+            text-align: center;
+            transition: .25s;
+        }
+
+        .workflow-card:hover {
+            border-color: #9dcdb0;
+            transform: translateY(-4px);
+        }
+
+        .workflow-number {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            background: var(--green);
+            color: white;
+            border-radius: 10px;
+            margin: 0 auto 15px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .workflow-card h6 {
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .workflow-card p {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* TECHNOLOGY */
+
+        .technology-section {
+            background: white;
+        }
+
+        .tech-panel {
+            border: 1px solid var(--border);
+            background: #fbfdfc;
+            border-radius: 14px;
+            padding: 35px;
+        }
+
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 9px;
+            height: 100%;
+        }
+
+        .tech-item i {
+            color: var(--green);
+            font-size: 23px;
+        }
+
+        .tech-item strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .tech-item small {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            padding: 75px 0;
+            background: linear-gradient(120deg, #092c21, #176b4b);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            font-size: clamp(27px, 4vw, 39px);
+            letter-spacing: -1px;
+        }
+
+        .cta-section p {
+            color: #c8dfd1;
+            font-size: 14px;
+            margin: 15px auto 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #08271d;
+            color: white;
+            padding: 38px 0 22px;
+        }
+
+        .footer-brand {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .footer-description {
+            color: #a6bdb0;
+            font-size: 11px;
+            margin-top: 10px;
+            max-width: 350px;
+            line-height: 1.8;
+        }
+
+        .footer-heading {
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 13px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #a6bdb0;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--mint);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.12);
+            margin-top: 28px;
+            padding-top: 18px;
+            color: #91aa9c;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 991px) {
+            .hero {
+                padding: 75px 0;
+            }
+
+            .dashboard-window {
+                margin-top: 45px;
+            }
+
+            .navbar-nav {
+                padding: 15px 0;
+            }
+
+            .hero h1 {
+                max-width: 700px;
+            }
+        }
+
+        @media(max-width: 576px) {
+            .hero {
+                padding: 65px 0;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+                letter-spacing: -1.7px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .dashboard-window {
+                padding: 12px;
+            }
+
+            .trust-list {
+                gap: 17px;
+            }
+
+            .tech-panel {
+                padding: 18px;
+            }
+
+            .footer-links {
+                margin-top: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+        <a href="/" class="brand">
+            <span class="brand-mark">
+                <i class="bi bi-graph-up-arrow"></i>
+            </span>
+
+            <span>
+                AI BUSINESS AGENT
+                <small>INTELLIGENT ANALYTICS PLATFORM</small>
+            </span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#features">Capabilities</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#workflow">Workflow</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#technology">Technology</a>
+                </li>
+            </ul>
+
+            <div class="d-flex gap-2 mt-3 mt-lg-0">
+
+                <a href="{{ url_for('login') }}" class="btn-nav-login">
+                    Sign In
+                </a>
+
+                <a href="{{ url_for('register') }}" class="btn-nav-register">
+                    Get Started <i class="bi bi-arrow-up-right ms-1"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="container hero-content">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    INTELLIGENCE FOR MODERN BUSINESS
+                </div>
+
+                <h1>
+                    Business Intelligence.
+                    <span>Powered by AI.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Transform complex business data into meaningful insights.
+                    Analyze performance, forecast future trends, identify
+                    anomalies and support smarter decisions through one
+                    intelligent analytics platform.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="{{ url_for('register') }}" class="btn-primary-custom">
+                        Start Exploring
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <a href="#features" class="btn-secondary-custom">
+                        Discover the Platform
+                        <i class="bi bi-chevron-down"></i>
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    <i class="bi bi-check-circle me-1"></i>
+                    Analytics · Forecasting · AI Insights · Decision Support
+                </div>
+
+            </div>
+
+
+            <!-- ANALYTICS DASHBOARD PREVIEW -->
+
+            <div class="col-lg-5">
+
+                <div class="dashboard-window">
+
+                    <div class="window-top">
+
+                        <div class="window-brand">
+                            <i class="bi bi-grid-1x2-fill"></i>
+                            BUSINESS OVERVIEW
+                        </div>
+
+                        <span class="window-status">
+                            <i class="bi bi-circle-fill me-1" style="font-size:6px"></i>
+                            PREVIEW
+                        </span>
+
+                    </div>
+
+                    <div class="window-heading">
+                        Performance Snapshot
+                    </div>
+
+                    <div class="window-subheading">
+                        Illustrative dashboard interface
+                    </div>
+
+                    <div class="row g-2">
+
+                        <div class="col-6">
+                            <div class="metric-card">
+                                <div class="metric-label">Total Revenue</div>
+                                <div class="metric-value">₹ 8.45L</div>
+                                <div class="metric-change">
+                                    <i class="bi bi-graph-up-arrow"></i>
+                                    Sample value
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="metric-card">
+                                <div class="metric-label">Total Profit</div>
+                                <div class="metric-value">₹ 2.18L</div>
+                                <div class="metric-change">
+                                    <i class="bi bi-bar-chart"></i>
+                                    Sample value
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-panel">
+
+                        <div class="d-flex justify-content-between">
+                            <span class="chart-title">Sales Performance</span>
+                            <span class="chart-period">Illustrative chart</span>
+                        </div>
+
+                        <div class="chart-bars">
+                            <span style="height:35%"></span>
+                            <span style="height:49%"></span>
+                            <span style="height:43%"></span>
+                            <span style="height:65%"></span>
+                            <span style="height:56%"></span>
+                            <span style="height:80%"></span>
+                            <span style="height:93%"></span>
+                            <span style="height:74%"></span>
+                        </div>
+
+                        <div class="chart-months">
+                            <span>JAN</span>
+                            <span>FEB</span>
+                            <span>MAR</span>
+                            <span>APR</span>
+                            <span>MAY</span>
+                            <span>JUN</span>
+                            <span>JUL</span>
+                            <span>AUG</span>
+                        </div>
+
+                    </div>
+
+                    <div class="insight-box">
+
+                        <div class="insight-icon">
+                            <i class="bi bi-lightbulb-fill"></i>
+                        </div>
+
+                        <div>
+                            <strong>Intelligent Business Insights</strong>
+                            <small>Explore patterns and generate data-driven recommendations.</small>
+                        </div>
+
+                    </div>
+
+                    <div class="mockup-disclaimer">
+                        * Illustrative values, not live business data.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CAPABILITY STRIP -->
+
+<section class="trust-bar">
+
+    <div class="container">
+
+        <div class="trust-heading">
+            AN INTEGRATED BUSINESS INTELLIGENCE EXPERIENCE
+        </div>
+
+        <div class="trust-list">
+
+            <div class="trust-item">
+                <i class="bi bi-database"></i> Data Analytics
+            </div>
+
+            <div class="trust-item">
+                <i class="bi bi-graph-up"></i> Forecasting
+            </div>
+
+            <div class="trust-item">
+                <i class="bi bi-cpu"></i> Artificial Intelligence
+            </div>
+
+            <div class="trust-item">
+                <i class="bi bi-shield-check"></i> Anomaly Detection
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="section features-section" id="features">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <div class="section-label">Platform Capabilities</div>
+
+            <h2 class="section-title">
+                Everything You Need to Understand Your Business
+            </h2>
+
+            <p class="section-desc">
+                An integrated collection of analytical tools designed
+                to turn business information into actionable knowledge.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-bar-chart-line"></i>
+                    </div>
+
+                    <h5>Business Analytics</h5>
+
+                    <p>
+                        Examine sales, profit, revenue and operational
+                        performance through interactive visualizations
+                        and key performance indicators.
+                    </p>
+
+                    <span class="feature-tag">DESCRIPTIVE ANALYTICS</span>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+
+                    <h5>Predictive Forecasting</h5>
+
+                    <p>
+                        Explore future business performance using
+                        statistical time-series models and forecasting
+                        evaluation metrics.
+                    </p>
+
+                    <span class="feature-tag">PREDICTIVE ANALYTICS</span>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-shield-exclamation"></i>
+                    </div>
+
+                    <h5>Anomaly Detection</h5>
+
+                    <p>
+                        Identify unusual transactions, unexpected
+                        variations and potential irregularities in
+                        business datasets.
+                    </p>
+
+                    <span class="feature-tag">INTELLIGENT DETECTION</span>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-robot"></i>
+                    </div>
+
+                    <h5>AI Business Assistant</h5>
+
+                    <p>
+                        Interact with business information using
+                        natural-language questions and intelligent
+                        analytical assistance.
+                    </p>
+
+                    <span class="feature-tag">GENERATIVE AI</span>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-lightbulb"></i>
+                    </div>
+
+                    <h5>Smart Recommendations</h5>
+
+                    <p>
+                        Translate analytical findings into practical
+                        recommendations that support informed
+                        business decisions.
+                    </p>
+
+                    <span class="feature-tag">DECISION SUPPORT</span>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-file-earmark-bar-graph"></i>
+                    </div>
+
+                    <h5>Business Reporting</h5>
+
+                    <p>
+                        Organize important analytical findings into
+                        structured reports for review, communication
+                        and business planning.
+                    </p>
+
+                    <span class="feature-tag">REPORT GENERATION</span>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WORKFLOW -->
+
+<section class="section workflow-section" id="workflow">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <div class="section-label">How It Works</div>
+
+            <h2 class="section-title">
+                From Business Data to Better Decisions
+            </h2>
+
+            <p class="section-desc">
+                Follow a structured analytical process to extract value
+                from your business data.
+            </p>
+
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-6 col-lg-2">
+                <div class="workflow-card">
+                    <div class="workflow-number">01</div>
+                    <h6>Upload Data</h6>
+                    <p>Import your business dataset for analysis.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <div class="workflow-card">
+                    <div class="workflow-number">02</div>
+                    <h6>Prepare Data</h6>
+                    <p>Validate, clean and organize information.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <div class="workflow-card">
+                    <div class="workflow-number">03</div>
+                    <h6>Analyze</h6>
+                    <p>Explore KPIs and business performance.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <div class="workflow-card">
+                    <div class="workflow-number">04</div>
+                    <h6>Predict & Detect</h6>
+                    <p>Forecast trends and identify anomalies.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <div class="workflow-card">
+                    <div class="workflow-number">05</div>
+                    <h6>Generate Insights</h6>
+                    <p>Understand results and recommendations.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <div class="workflow-card">
+                    <div class="workflow-number">06</div>
+                    <h6>Make Decisions</h6>
+                    <p>Use insights to support business planning.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNOLOGY STACK -->
+
+<section class="section technology-section" id="technology">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-5">
+
+                <div class="section-label">Technology Foundation</div>
+
+                <h2 class="section-title">
+                    Built With Modern Data & AI Technologies
+                </h2>
+
+                <p class="section-desc mx-0">
+                    The platform combines Python-based analytics,
+                    statistical modeling, interactive visualization
+                    and web technologies to support intelligent
+                    business analysis.
+                </p>
+
+            </div>
+
+            <div class="col-lg-7">
+
+                <div class="tech-panel">
+
+                    <div class="row g-3">
+
+                        <div class="col-6 col-md-4">
+                            <div class="tech-item">
+                                <i class="bi bi-filetype-py"></i>
+                                <div>
+                                    <strong>Python</strong>
+                                    <small>Analytics</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <div class="tech-item">
+                                <i class="bi bi-database"></i>
+                                <div>
+                                    <strong>MySQL</strong>
+                                    <small>Database</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <div class="tech-item">
+                                <i class="bi bi-bar-chart"></i>
+                                <div>
+                                    <strong>Plotly</strong>
+                                    <small>Visualization</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <div class="tech-item">
+                                <i class="bi bi-graph-up"></i>
+                                <div>
+                                    <strong>Statsmodels</strong>
+                                    <small>Time Series</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <div class="tech-item">
+                                <i class="bi bi-cpu"></i>
+                                <div>
+                                    <strong>Scikit-learn</strong>
+                                    <small>Machine Learning</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <div class="tech-item">
+                                <i class="bi bi-window"></i>
+                                <div>
+                                    <strong>Flask</strong>
+                                    <small>Web Framework</small>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="section-label" style="color:#a6e6c1">
+            GET STARTED
+        </div>
+
+        <h2>
+            Make Your Business Data Work Smarter.
+        </h2>
+
+        <p>
+            Begin exploring business performance, predictive insights
+            and intelligent analytics in one place.
+        </p>
+
+        <a href="{{ url_for('register') }}" class="btn-primary-custom">
+            Create Your Account
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+
+                <div class="footer-brand">
+                    <i class="bi bi-graph-up-arrow me-2"></i>
+                    AI Business Intelligent Agent
+                </div>
+
+                <p class="footer-description">
+                    An intelligent business analytics and predictive
+                    decision-support platform designed to transform
+                    business data into meaningful insights.
+                </p>
+
+            </div>
+
+            <div class="col-6 col-lg-3">
+
+                <div class="footer-heading">PLATFORM</div>
+
+                <div class="footer-links">
+                    <a href="#features">Capabilities</a>
+                    <a href="#workflow">How It Works</a>
+                    <a href="#technology">Technology</a>
+                </div>
+
+            </div>
+
+            <div class="col-6 col-lg-3">
+
+                <div class="footer-heading">ACCOUNT</div>
+
+                <div class="footer-links">
+                    <a href="{{ url_for('login') }}">Sign In</a>
+                    <a href="{{ url_for('register') }}">Create Account</a>
+                    <a href="/">Home</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+            <span>© 2026 AI Business Intelligent Agent v1.0</span>
+            <span>Intelligent Analytics · Predictive Insights · Better Decisions</span>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

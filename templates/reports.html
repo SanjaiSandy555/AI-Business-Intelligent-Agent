@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reports | AI Business Agent{% endblock %}
+{% block page_heading %}Business Reports{% endblock %}
+
+{% block content %}
+
+<div class="section-heading">
+    <div>
+        <h4>Automated Business Reports</h4>
+        <p>Generate downloadable reports from your business data.</p>
+    </div>
+</div>
+
+
+<div class="section-card">
+
+    <div class="report-header">
+
+        <div class="report-icon">
+            <i class="bi bi-file-earmark-bar-graph"></i>
+        </div>
+
+        <div>
+            <h4>Business Performance Summary</h4>
+
+            <p>
+                Your current dataset contains
+                {{ total_records }} transactions.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <hr>
+
+
+    <h5>Report Preview</h5>
+
+    <table class="table">
+
+        <tr>
+            <th>Total Sales</th>
+            <td>{{ "{:,.2f}".format(kpis.total_sales) }}</td>
+        </tr>
+
+        <tr>
+            <th>Total Profit</th>
+            <td>{{ "{:,.2f}".format(kpis.total_profit) }}</td>
+        </tr>
+
+        <tr>
+            <th>Total Orders</th>
+            <td>{{ kpis.total_orders }}</td>
+        </tr>
+
+        <tr>
+            <th>Total Products</th>
+            <td>{{ kpis.total_products }}</td>
+        </tr>
+
+        <tr>
+            <th>Profit Margin</th>
+            <td>{{ kpis.profit_margin }}%</td>
+        </tr>
+
+        <tr>
+            <th>Average Order Value</th>
+            <td>{{ "{:,.2f}".format(kpis.average_order_value) }}</td>
+        </tr>
+
+    </table>
+
+
+    <div class="mt-4">
+
+        <a href="{{ url_for('download_report') }}"
+           class="btn btn-success">
+
+            <i class="bi bi-filetype-csv"></i>
+            Download KPI Report (CSV)
+
+        </a>
+
+    </div>
+
+
+    <div class="alert alert-info mt-4">
+
+        PDF, Excel and Quarto-generated analytical reports
+        will be implemented in the reporting development phase.
+
+    </div>
+
+</div>
+
+{% endblock %}

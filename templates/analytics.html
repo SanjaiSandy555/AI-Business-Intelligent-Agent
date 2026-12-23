@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics | AI Business Agent{% endblock %}
+{% block page_heading %}Business Analytics{% endblock %}
+
+{% block content %}
+
+<div class="section-heading">
+    <div>
+        <h4>Sales and Profit Analytics</h4>
+        <p>Understand your business performance through interactive charts.</p>
+    </div>
+</div>
+
+
+<div class="row g-3">
+
+    <div class="col-md-4">
+
+        <div class="kpi-card">
+            <p>Total Sales</p>
+            <h3>{{ "{:,.2f}".format(kpis.total_sales) }}</h3>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="kpi-card">
+            <p>Total Profit</p>
+            <h3>{{ "{:,.2f}".format(kpis.total_profit) }}</h3>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="kpi-card">
+            <p>Profit Margin</p>
+            <h3>{{ kpis.profit_margin }}%</h3>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="row g-4 mt-2">
+
+    <div class="col-lg-12">
+
+        <div class="section-card">
+
+            <h5>Monthly Sales Trend</h5>
+
+            {{ monthly_chart|safe }}
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-12">
+
+        <div class="section-card">
+
+            <h5>Top 10 Products by Sales</h5>
+
+            {{ product_chart|safe }}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

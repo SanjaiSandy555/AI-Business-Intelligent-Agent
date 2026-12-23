@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+
+{% block title %}Anomaly Detection | AI Business Agent{% endblock %}
+{% block page_heading %}Anomaly Detection{% endblock %}
+
+{% block content %}
+
+<div class="section-heading">
+    <div>
+        <h4>Business Anomaly Intelligence</h4>
+        <p>Identify unusual sales and profit patterns.</p>
+    </div>
+</div>
+
+
+<div class="section-card">
+
+    <div class="model-card">
+
+        <i class="bi bi-shield-exclamation"></i>
+
+        <h4>Isolation Forest</h4>
+
+        <p>
+            Isolation Forest will identify unusual transactions
+            based on business data patterns.
+        </p>
+
+        <span class="status-badge">Model integration pending</span>
+
+    </div>
+
+</div>
+
+
+<div class="row g-3 mt-2">
+
+    <div class="col-md-4">
+        <div class="kpi-card">
+            <p>Transactions Available</p>
+            <h3>{{ total_records }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="kpi-card">
+            <p>Anomalies Detected</p>
+            <h3>--</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="kpi-card">
+            <p>Anomaly Rate</p>
+            <h3>--</h3>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="section-card mt-4">
+
+    <h5>Anomaly Analysis</h5>
+
+    <div class="empty-state">
+
+        <i class="bi bi-search"></i>
+
+        <h5>No anomaly analysis performed</h5>
+
+        <p>
+            The Isolation Forest model will be connected
+            in the machine-learning development phase.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

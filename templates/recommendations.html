@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Recommendations | AI Business Agent{% endblock %}
+{% block page_heading %}Business Decision Support{% endblock %}
+
+{% block content %}
+
+<div class="section-heading">
+    <div>
+        <h4>Business Recommendations</h4>
+        <p>Insights generated from your sales performance.</p>
+    </div>
+</div>
+
+
+<div class="row g-3">
+
+    <div class="col-md-4">
+        <div class="kpi-card">
+            <p>Total Sales</p>
+            <h3>{{ "{:,.2f}".format(kpis.total_sales) }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="kpi-card">
+            <p>Total Profit</p>
+            <h3>{{ "{:,.2f}".format(kpis.total_profit) }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="kpi-card">
+            <p>Profit Margin</p>
+            <h3>{{ kpis.profit_margin }}%</h3>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="section-card mt-4">
+
+    <h5>
+        <i class="bi bi-lightbulb text-warning"></i>
+        Suggested Business Actions
+    </h5>
+
+    {% for recommendation in recommendations %}
+
+        <div class="recommendation-item">
+
+            <div class="recommendation-icon">
+                <i class="bi bi-check2-circle"></i>
+            </div>
+
+            <div>
+                <p>{{ recommendation }}</p>
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <p>No recommendations available.</p>
+
+    {% endfor %}
+
+    <div class="alert alert-info mt-3">
+        These are preliminary rule-based suggestions.
+        Advanced AI recommendations will use forecasts,
+        anomaly signals and explainable ML results.
+    </div>
+
+</div>
+
+{% endblock %}

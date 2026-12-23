@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Assistant | AI Business Agent{% endblock %}
+{% block page_heading %}Conversational BI{% endblock %}
+
+{% block content %}
+
+<div class="section-heading">
+    <div>
+        <h4>AI Business Assistant</h4>
+        <p>Ask questions about your business sales data.</p>
+    </div>
+</div>
+
+
+<div class="assistant-container">
+
+    <div class="assistant-header">
+
+        <div class="assistant-avatar">
+            <i class="bi bi-robot"></i>
+        </div>
+
+        <div>
+            <h5>Business Intelligence Assistant</h5>
+            <small>Dataset-based analytical assistant</small>
+        </div>
+
+    </div>
+
+
+    <div class="chat-area">
+
+        <div class="bot-message">
+
+            Hello! I can help you understand your sales dataset.
+
+            <br><br>
+
+            Try asking:
+
+            <ul>
+                <li>What is my total sales?</li>
+                <li>What is my total profit?</li>
+                <li>Which product has the highest sales?</li>
+                <li>Which product has the highest profit?</li>
+            </ul>
+
+        </div>
+
+
+        {% if question %}
+
+            <div class="user-message">
+                {{ question }}
+            </div>
+
+            <div class="bot-message">
+                <strong>Analysis Result</strong>
+                <pre class="answer-text">{{ answer }}</pre>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <form method="POST" action="{{ url_for('ai_assistant') }}">
+
+        <div class="input-group">
+
+            <input type="text"
+                   class="form-control"
+                   name="question"
+                   placeholder="Ask your business question..."
+                   value="{{ question }}"
+                   required>
+
+            <button class="btn btn-success" type="submit">
+                <i class="bi bi-send"></i>
+                Ask
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

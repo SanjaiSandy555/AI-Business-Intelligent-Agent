@@ -1,0 +1,136 @@
+
+{% extends "base.html" %}
+
+{% block title %}Forecasting | AI Business Agent{% endblock %}
+{% block page_heading %}Sales Forecasting{% endblock %}
+
+{% block content %}
+
+<div class="section-heading">
+    <div>
+        <h4>Predictive Business Intelligence</h4>
+        <p>Configure future sales forecasting models.</p>
+    </div>
+</div>
+
+
+<div class="row g-3">
+
+    <div class="col-md-4">
+        <div class="model-card">
+            <i class="bi bi-graph-up"></i>
+            <h5>ARIMA</h5>
+            <p>Autoregressive Integrated Moving Average.</p>
+            <span class="status-badge">Available for integration</span>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="model-card">
+            <i class="bi bi-calendar-range"></i>
+            <h5>SARIMA</h5>
+            <p>Seasonal time-series forecasting.</p>
+            <span class="status-badge">Available for integration</span>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="model-card">
+            <i class="bi bi-stars"></i>
+            <h5>Prophet</h5>
+            <p>Forecasting with trends and seasonal patterns.</p>
+            <span class="status-badge">Available for integration</span>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="section-card mt-4">
+
+    <h5>Forecast Configuration</h5>
+
+    <form id="forecastForm">
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                <label class="form-label">Forecast Frequency</label>
+
+                <select class="form-select" name="frequency">
+                    <option value="D">Daily</option>
+                    <option value="W">Weekly</option>
+                    <option value="MS" selected>Monthly</option>
+                </select>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">Forecast Horizon</label>
+
+                <select class="form-select" name="horizon">
+                    <option value="3">Next 3 periods</option>
+                    <option value="6">Next 6 periods</option>
+                    <option value="12">Next 12 periods</option>
+                </select>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">Target Variable</label>
+
+                <select class="form-select" name="target">
+                    <option value="Sales">Sales</option>
+                    <option value="Profit">Profit</option>
+                    <option value="Quantity">Quantity</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="alert alert-info mt-4">
+            Forecast execution will be enabled after integrating and
+            evaluating the ARIMA, SARIMA and Prophet models.
+            Available history: {{ total_records }} transactions.
+        </div>
+
+        <button type="button" class="btn btn-success" disabled>
+            Run Forecasting
+        </button>
+
+    </form>
+
+</div>
+
+<div class="section-card mt-4">
+
+    <h5>Forecast Evaluation</h5>
+
+    <div class="row mt-3">
+
+        <div class="col-md-4">
+            <p class="text-muted">MAE</p>
+            <h3>--</h3>
+        </div>
+
+        <div class="col-md-4">
+            <p class="text-muted">RMSE</p>
+            <h3>--</h3>
+        </div>
+
+        <div class="col-md-4">
+            <p class="text-muted">MAPE</p>
+            <h3>--</h3>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

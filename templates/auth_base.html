@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AI Business Intelligent Agent{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f7f8;
+        }
+
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* LEFT VISUAL SECTION */
+
+        .auth-visual {
+            width: 50%;
+            min-height: 100vh;
+            padding: 65px 9%;
+            color: white;
+            background: linear-gradient(145deg, #102e29, #145c49, #198754);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-visual::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -150px;
+            top: -100px;
+        }
+
+        .auth-visual::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -70px;
+            bottom: -100px;
+        }
+
+        .brand {
+            position: absolute;
+            top: 40px;
+            left: 9%;
+            font-size: 23px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .brand i {
+            color: #9cf2c0;
+            margin-right: 10px;
+        }
+
+        .visual-content {
+            position: relative;
+            z-index: 2;
+            max-width: 520px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 9px 17px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.12);
+            color: #b9f5d0;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .visual-content h1 {
+            font-size: clamp(35px, 4vw, 54px);
+            font-weight: 750;
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .visual-content h1 span {
+            color: #a4f0c2;
+        }
+
+        .visual-content p {
+            color: #d5e8df;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 19px 0;
+            color: #edf8f1;
+            font-size: 15px;
+        }
+
+        .feature-item i {
+            color: #a4f0c2;
+            font-size: 20px;
+        }
+
+        .visual-footer {
+            position: absolute;
+            bottom: 30px;
+            left: 9%;
+            color: #c2dfd0;
+            font-size: 12px;
+            z-index: 2;
+        }
+
+        /* RIGHT FORM SECTION */
+
+        .auth-form-section {
+            width: 50%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 25px;
+            background: #ffffff;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .auth-heading {
+            margin-bottom: 30px;
+        }
+
+        .auth-heading h2 {
+            color: #183d32;
+            font-weight: 750;
+            font-size: 30px;
+            margin-bottom: 9px;
+        }
+
+        .auth-heading p {
+            color: #7b8580;
+            font-size: 14px;
+        }
+
+        .form-label {
+            color: #344c42;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            min-height: 48px;
+            border: 1px solid #dce5df;
+            border-radius: 9px;
+            padding: 12px 14px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 3px rgba(25,135,84,.12);
+        }
+
+        .input-group .form-control {
+            border-radius: 9px 0 0 9px;
+        }
+
+        .input-group .btn {
+            border: 1px solid #dce5df;
+            border-radius: 0 9px 9px 0;
+            color: #64736a;
+        }
+
+        .auth-button {
+            min-height: 49px;
+            border: none;
+            border-radius: 9px;
+            background: #198754;
+            color: white;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .auth-button:hover {
+            background: #146c43;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #a0aaa4;
+            font-size: 12px;
+            margin: 25px 0;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e7ece8;
+        }
+
+        .auth-link {
+            color: #198754;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .auth-link:hover {
+            color: #14532d;
+            text-decoration: underline;
+        }
+
+        .auth-bottom {
+            color: #7b8580;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .form-check-label {
+            color: #6d7871;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .auth-visual {
+                display: none;
+            }
+
+            .auth-form-section {
+                width: 100%;
+                min-height: 100vh;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-form-section {
+                padding: 30px 20px;
+            }
+
+            .auth-heading h2 {
+                font-size: 26px;
+            }
+        }
+        /* Authentication form card */
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    padding: 40px;
+    border: 1px solid #d1d5db;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+}
+
+/* Right side background */
+.auth-right {
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+}
+
+/* Form inputs */
+.auth-card .form-control {
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+/* Input focus */
+.auth-card .form-control:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.12);
+}
+    </style>
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+
+    <section class="auth-visual">
+
+        <div class="brand">
+            <i class="bi bi-graph-up-arrow"></i>
+            AI Business Agent
+        </div>
+
+        <div class="visual-content">
+
+            <div class="eyebrow">
+                <i class="bi bi-stars"></i>
+                INTELLIGENT BUSINESS ANALYTICS
+            </div>
+
+            <h1>
+                Turn Your Business Data Into
+                <span>Smart Decisions.</span>
+            </h1>
+
+            <p>
+                Explore your business performance with intelligent analytics,
+                predictive forecasting and AI-powered recommendations.
+                Make better decisions using your data.
+            </p>
+
+            <div class="feature-item">
+                <i class="bi bi-check-circle-fill"></i>
+                Intelligent Business Analytics
+            </div>
+
+            <div class="feature-item">
+                <i class="bi bi-check-circle-fill"></i>
+                Predictive Sales Forecasting
+            </div>
+
+            <div class="feature-item">
+                <i class="bi bi-check-circle-fill"></i>
+                Automated Anomaly Detection
+            </div>
+
+            <div class="feature-item">
+                <i class="bi bi-check-circle-fill"></i>
+                AI-Powered Business Recommendations
+            </div>
+
+        </div>
+
+        <div class="visual-footer">
+            © 2026 AI Business Intelligent Agent. All rights reserved.
+        </div>
+
+    </section>
+
+    <section class="auth-form-section">
+
+        <div class="auth-card">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block auth_content %}{% endblock %}
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function togglePassword(inputId, button) {
+        const input = document.getElementById(inputId);
+
+        if (input.type === "password") {
+            input.type = "text";
+            button.innerHTML = '<i class="bi bi-eye-slash"></i>';
+        } else {
+            input.type = "password";
+            button.innerHTML = '<i class="bi bi-eye"></i>';
+        }
+    }
+</script>
+
+</body>
+</html>
